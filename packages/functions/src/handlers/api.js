@@ -8,6 +8,7 @@ import {verifyEmbedRequest} from '@avada/core';
 import shopifyConfig from '@functions/config/shopify';
 import appConfig from '@functions/config/app';
 import shopifyOptionalScopes from '@functions/config/shopifyOptionalScopes';
+import {initialSetting} from '../controllers/settingController';
 
 // Initialize all demand configuration for an application
 const api = new App();
@@ -32,9 +33,12 @@ api.use(
     optionalScopes: shopifyOptionalScopes,
     accessTokenKey: shopifyConfig.accessTokenKey,
     afterLogin: ctx => {},
-    afterInstall: ctx => {
-      console.log('This is the after install');
+    afterInstall: async ctx => {
+      const {shopifySession} = ctx.state;
+
+      await initialSetting(shopifySession.shop);
     },
+    afterUninstall: ctx => {},
     initialPlan: {
       id: 'free',
       name: 'Free',

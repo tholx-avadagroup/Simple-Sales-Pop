@@ -45,6 +45,12 @@ app.use(
     },
     hostName: appConfig.baseUrl,
     isEmbeddedApp: true,
+    afterInstall: ctx => {
+      console.log('🚀 ~ auth.js:50 ~ ctx: install', ctx);
+    },
+    afterUninstall: ctx => {
+      console.log('🚀 ~ auth.js:50 ~ ctx: uninstall', ctx);
+    },
     afterThemePublish: ctx => {
       // Publish assets when theme is published or changed here
       return (ctx.body = {

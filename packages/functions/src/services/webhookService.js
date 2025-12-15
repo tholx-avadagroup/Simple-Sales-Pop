@@ -23,7 +23,7 @@ export const registerWebhooks = async shopify => {
         });
         console.log('Registered webhook:', response);
       } catch (error) {
-        console.error(`Error when register webhook for topic ${topic}:`, error.message);
+        console.log('🚀 ~ webhookService.js:27 ~ registerWebhooks ~ error:', error);
       }
     }
   } catch (e) {

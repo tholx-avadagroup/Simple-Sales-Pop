@@ -23,4 +23,3 @@ export async function handleWebhook(ctx) {
 
   return (ctx.body = {message: 'Webhook received'});
 }
-export function initWebhook() {}

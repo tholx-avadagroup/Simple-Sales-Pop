@@ -4,6 +4,7 @@ import apiSaHandler from './handlers/apiSa';
 import authHandler from './handlers/auth';
 import authSaHandler from './handlers/authSa';
 import embedAppHandler from './handlers/embed';
+import clientApiHandler from './handlers/clientApi';
 
 export const embedApp = functions
   .runWith({memory: '256MB'})
@@ -15,3 +16,5 @@ export const apiSa = functions.https.onRequest(apiSaHandler.callback());
 
 export const auth = functions.https.onRequest(authHandler.callback());
 export const authSa = functions.https.onRequest(authSaHandler.callback());
+
+export const clientApi = functions.https.onRequest(clientApiHandler.callback());

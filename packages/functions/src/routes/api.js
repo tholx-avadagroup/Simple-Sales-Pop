@@ -25,5 +25,9 @@ export default function apiRouter(isEmbed = false) {
 
   router.get('/notifications', notiController.getNotifications);
 
+  router.get('/clientApi', ctx => {
+    ctx.body = {ok: true};
+  });
+
   return router;
 }

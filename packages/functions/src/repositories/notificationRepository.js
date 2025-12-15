@@ -53,3 +53,27 @@ export const getNotificationsViaShopId = async ctx => {
     return [];
   }
 };
+
+export const getNotificationsStorefront = async shopId => {
+  try {
+    const snapshot = await notificationsRef
+      .where('shopId', '==', shopId)
+      .orderBy('timestamp', 'desc')
+      .limit(10)
+      .get();
+
+    if (snapshot.empty) {
+      return [];
+    }
+
+    const data = snapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+
+    return data;
+  } catch (e) {
+    console.error(`Failed to get notifications for shopId :`, e);
+    return [];
+  }
+};

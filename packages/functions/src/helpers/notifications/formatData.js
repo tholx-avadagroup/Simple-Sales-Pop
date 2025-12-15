@@ -19,7 +19,7 @@ export const prepareNotificationData = async (shopify, orders) => {
       }
 
       return {
-        shopId: shopData.id,
+        shopId: shopData.shopifyDomain,
         orderId: order.id,
         firstName: order.customer?.first_name || '',
         city: order.billing_address?.city || '',

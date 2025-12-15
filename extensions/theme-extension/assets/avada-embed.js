@@ -1,5 +1,5 @@
 (function() {
-  const BASE_URL = 'https://army-sofa-monetary-logo.trycloudflare.com/scripttag';
+  const BASE_URL = 'https://cambridge-optimization-gamecube-fusion.trycloudflare.com/scripttag';
 
   const scriptElement = document.createElement('script');
   scriptElement.type = 'text/javascript';

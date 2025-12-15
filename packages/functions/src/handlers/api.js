@@ -4,11 +4,12 @@ import * as errorService from '@functions/services/errorService';
 import apiRouter from '@functions/routes/api';
 import render from 'koa-ejs';
 import path from 'path';
-import {verifyEmbedRequest} from '@avada/core';
+import {getShopByShopifyDomain, verifyEmbedRequest} from '@avada/core';
 import shopifyConfig from '@functions/config/shopify';
 import appConfig from '@functions/config/app';
 import shopifyOptionalScopes from '@functions/config/shopifyOptionalScopes';
 import {initialSetting} from '../controllers/settingController';
+import {initShopify, syncOrders} from '@functions/services/shopifyService';
 
 // Initialize all demand configuration for an application
 const api = new App();
@@ -34,9 +35,16 @@ api.use(
     accessTokenKey: shopifyConfig.accessTokenKey,
     afterLogin: ctx => {},
     afterInstall: async ctx => {
-      const {shopifySession} = ctx.state;
+      try {
+        const {shopifySession} = ctx.state;
 
-      await initialSetting(shopifySession.shop);
+        const shopData = await getShopByShopifyDomain(shopifySession.shop);
+        const shopify = await initShopify(shopData);
+
+        await Promise.allSettled([initialSetting(shopifySession.shop), syncOrders(shopify)]);
+      } catch (error) {
+        console.log('🚀 ~ api.js:48 ~ error:', error);
+      }
     },
     afterUninstall: ctx => {},
     initialPlan: {

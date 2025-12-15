@@ -2,7 +2,7 @@
 
 client_id = "53b6b502c2149f5406085d84c074e600"
 name = "Sales Pop Up"
-application_url = "https://army-sofa-monetary-logo.trycloudflare.com"
+application_url = "https://cambridge-optimization-gamecube-fusion.trycloudflare.com/embed"
 embedded = true
 
 [webhooks]
@@ -26,6 +26,6 @@ redirect_urls = [ ]
 automatically_update_urls_on_dev = true
 
 [app_proxy]
-url = "https://army-sofa-monetary-logo.com/clientApi"
+url = "https://cambridge-optimization-gamecube-fusion.com/clientApi"
 subpath = "avada"
 prefix = "apps"

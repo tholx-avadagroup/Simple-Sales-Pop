@@ -1,6 +1,10 @@
-@import "colors";
+@import 'colors';
 @import 'scrollbar';
-@import "components";
+@import 'components';
+
+#Box-flex-1 {
+  flex: 1 !important;
+}
 
 body[data-lock-scrolling] {
   overflow: auto hidden;

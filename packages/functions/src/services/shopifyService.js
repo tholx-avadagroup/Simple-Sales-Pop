@@ -1,6 +1,8 @@
 import {prepareShopData} from '@avada/core';
 import shopifyConfig from '../config/shopify';
 import Shopify from 'shopify-api-node';
+import {prepareNotificationData} from '../helpers/notifications/formatData';
+import {addNotifications} from '../repositories/notificationRepository';
 
 export const API_VERSION = '2024-04';
 
@@ -21,4 +23,10 @@ export function initShopify(shopData, apiVersion = API_VERSION) {
     apiVersion,
     autoLimit: true
   });
+}
+
+export async function syncOrders(shopify) {
+  const orders = await shopify.order.list({limit: 30});
+  const data = await prepareNotificationData(shopify, orders);
+  await addNotifications(data);
 }

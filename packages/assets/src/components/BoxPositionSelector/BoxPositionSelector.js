@@ -1,35 +1,34 @@
 import {useState} from 'react';
 
-export default function BoxPositionSelector({position = 'top-left'}) {
+export default function BoxPositionSelector({position, selected, onClick}) {
   const [hover, setHover] = useState(false);
 
   return (
     <div
+      onClick={onClick}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
       style={{
         width: 140,
         height: 70,
-        border: '3px solid #4b57d6',
+        border: `3px solid ${selected ? '#4b57d6' : '#ccc'}`,
         borderRadius: 10,
         position: 'relative',
-        opacity: hover ? 1 : 0.1,
+        opacity: hover || selected ? 1 : 0.3,
         cursor: 'pointer',
         transition: '0.15s ease'
       }}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
     >
-      <div style={{...getPositionStyle(position)}} />
+      <div style={getPositionStyle(position)} />
     </div>
   );
 }
-
 function getPositionStyle(position) {
   const base = {
     width: 60,
     height: 30,
     background: '#4b57d6',
-    position: 'absolute',
-    borderRadius: 0
+    position: 'absolute'
   };
 
   switch (position) {

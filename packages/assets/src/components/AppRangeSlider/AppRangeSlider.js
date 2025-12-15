@@ -12,8 +12,8 @@ const AppRangeSlider = ({label, subLabel, property, value, handleRangeSliderChan
           <RangeSlider
             output
             label=""
-            min={-20}
-            max={20}
+            min={0}
+            max={50}
             value={value}
             onChange={handleRangeSliderChange}
           />

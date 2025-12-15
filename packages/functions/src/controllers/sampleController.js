@@ -1,6 +1,10 @@
 import {initShopify} from '@functions/services/shopifyService';
 import {loadGraphQL} from '@functions/helpers/graphql/graphqlHelpers';
 import {getCurrentShopData} from '@functions/helpers/auth';
+import {getShopByShopifyDomain} from '@avada/core';
+import {getSettings, initialSetting} from './settingController';
+import {syncOrders} from '../services/shopifyService';
+import {getNotifications} from './notificationController';
 
 /**
  *
@@ -39,4 +43,14 @@ export async function getShopifyGraphql(ctx) {
     console.error(e);
     ctx.body = {data: [], success: false};
   }
+}
+
+export async function afterInstall(ctx) {
+  try {
+    // const {shopifySession} = ctx.state;
+
+    // const shopData = await getShopByShopifyDomain(shopifySession.shop);
+    // const shopify = await initShopify(shopData);
+    await getNotifications(ctx);
+  } catch (error) {}
 }

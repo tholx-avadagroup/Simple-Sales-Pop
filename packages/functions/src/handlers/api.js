@@ -10,6 +10,7 @@ import appConfig from '@functions/config/app';
 import shopifyOptionalScopes from '@functions/config/shopifyOptionalScopes';
 import {initialSetting} from '../controllers/settingController';
 import {initShopify, syncOrders} from '@functions/services/shopifyService';
+import {registerWebhooks} from '../services/webhookService';
 
 // Initialize all demand configuration for an application
 const api = new App();
@@ -39,9 +40,13 @@ api.use(
         const {shopifySession} = ctx.state;
 
         const shopData = await getShopByShopifyDomain(shopifySession.shop);
+
         const shopify = await initShopify(shopData);
 
-        await Promise.allSettled([initialSetting(shopifySession.shop), syncOrders(shopify)]);
+        await Promise.allSettled(
+          [initialSetting(shopifySession.shop), syncOrders(shopify)],
+          registerWebhooks(shopify)
+        );
       } catch (error) {
         console.log('🚀 ~ api.js:48 ~ error:', error);
       }

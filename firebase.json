@@ -78,6 +78,14 @@
         "function": "clientApi"
       },
       {
+        "source": "/webhook",
+        "function": "webhook"
+      },
+      {
+        "source": "/webhook/**",
+        "function": "webhook"
+      },
+      {
         "source": "**",
         "destination": "/standalone.html"
       }
